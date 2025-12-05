@@ -1,0 +1,61 @@
+name: "Copilot Setup Steps"
+
+# Automatically run the setup steps when they are changed to allow for easy validation, and
+# allow manual testing through the repository's "Actions" tab
+on:
+    workflow_dispatch:
+    push:
+        paths:
+            - .github/workflows/copilot-setup-steps.yml
+    pull_request:
+        paths:
+            - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+    # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
+    copilot-setup-steps:
+        runs-on: ubuntu-latest
+
+        # Set the permissions to the lowest permissions possible needed for your steps.
+        # Copilot will be given its own token for its operations.
+        permissions:
+            # If you want to clone the repository as part of your setup steps, for example to install dependencies, you'll need the `contents: read` permission. If you don't clone the repository in your setup steps, Copilot will do this for you automatically after the steps complete.
+            contents: read
+
+        # You can define any steps you want, and they will run before the agent starts.
+        # If you do not check out your code, Copilot will do this for you.
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version-file: ".python-version"
+            - uses: webfactory/ssh-agent@v0.9.0
+              with:
+                  ssh-private-key: ${{ secrets.SSH_FOR_DBCONNECTOR }}
+            - uses: astral-sh/setup-uv@v6
+
+              # Auth so uv can install dohle-datastore from AR during tests
+            - id: auth
+              uses: google-github-actions/auth@v2
+              with:
+                  token_format: access_token
+                  project_id: ${{ secrets.PROJECT_ID }}
+                  workload_identity_provider: ${{ secrets.WORKLOAD_IDENTITY_PROVIDER }}
+                  service_account: ${{ secrets.SERVICE_ACCOUNT }}
+                  create_credentials_file: true
+                  export_environment_variables: true
+
+            - uses: google-github-actions/setup-gcloud@v2
+              with:
+                  project_id: ${{ secrets.PROJECT_ID }}
+
+            - name: Activate gcloud creds for AR
+              run: gcloud auth login --brief --cred-file="${{ steps.auth.outputs.credentials_file_path }}"
+
+            - name: Install AR keyring
+              run: python -m pip install --upgrade keyrings.google-artifactregistry-auth
+
+            - name: Install deps (tests)
+              env:
+                  UV_KEYRING_PROVIDER: subprocess
+              run: uv sync --all-extras --no-extra google-cloud
