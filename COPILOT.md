@@ -5,6 +5,7 @@ This document provides a complete reference for all file-based customization opt
 ## Overview
 
 There are five main types of configuration files for customizing GitHub Copilot behavior:
+
 1. **Repository Instructions**: `.github/copilot-instructions.md`  
    Define global instructions that apply to all Copilot interactions in the repository.
 2. **Path-Specific Instructions**: `.github/instructions/*.instructions.md`  
@@ -16,12 +17,11 @@ There are five main types of configuration files for customizing GitHub Copilot 
 5. **Coding Agent Setup**: `.github/workflows/copilot-setup-steps.yml  
    Define the environment setup for the Copilot coding agent when assigned GitHub Issues.
 
-
 ![Image](./copilot_overview.png)
 
+## Example .github Directory Structure
 
-## Example .github Directory Structure 
-```
+```bash
 .github
 |-- copilot-instructions.md
 |-- instructions
@@ -40,8 +40,6 @@ There are five main types of configuration files for customizing GitHub Copilot 
 |   |-- copilot-setup-steps.yml
 |   |-- ...
 |-- ...
-```
-
 ```
 
 ## .github/copilot-instructions.md
@@ -564,19 +562,19 @@ This is a Python FastAPI application with PostgreSQL database.
 
 ## Commands
 
-```bash
-# Install dependencies
-uv sync
+    ```bash
+    # Install dependencies
+    uv sync
 
-# Run tests
-pytest tests/ -v
+    # Run tests
+    pytest tests/ -v
 
-# Run linter
-ruff check . --fix
+    # Run linter
+    ruff check . --fix
 
-# Start development server
-uvicorn src.main:app --reload
-```
+    # Start development server
+    uvicorn src.main:app --reload
+    ```
 
 ## Code Style
 
@@ -616,12 +614,12 @@ This directory contains the React frontend application.
 
 ## Commands
 
-```bash
-npm run dev      # Start dev server
-npm run test     # Run tests
-npm run lint     # Run ESLint
-npm run build    # Production build
-```
+    ```bash
+    npm run dev      # Start dev server
+    npm run test     # Run tests
+    npm run lint     # Run ESLint
+    npm run build    # Production build
+    ```
 
 ## Conventions
 
