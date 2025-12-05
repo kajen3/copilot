@@ -32,6 +32,4 @@ jobs:
             - uses: astral-sh/setup-uv@v6
 
             - name: Install deps (tests)
-              env:
-                  UV_KEYRING_PROVIDER: subprocess
-              run: uv sync --all-extras --no-extra google-cloud
+              run: uv sync --all-extras
