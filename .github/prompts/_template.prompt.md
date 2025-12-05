@@ -18,7 +18,7 @@ agent: agent
 
 # OPTIONAL: List of tools available during execution
 # Omit to use default tools for the agent mode
-tools: ['codebase', 'editFiles', 'terminal', 'search']
+tools: ['search/codebase', 'edit/editFiles', 'runCommands', 'search']
 
 # OPTIONAL: Hint text shown in the chat input field
 # argument-hint: "Describe the feature to implement"
