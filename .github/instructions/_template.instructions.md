@@ -60,7 +60,7 @@ TEMPLATE NOTES:
 3. excludeAgent Use Cases:
    - "code-review": Instructions won't be used during code review
    - "coding-agent": Instructions won't be used by coding agent (GitHub Issues)
-   
+
    Example: Create a security checklist only for code reviews:
    ```yaml
    excludeAgent: "coding-agent"

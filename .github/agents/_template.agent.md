@@ -94,7 +94,7 @@ TEMPLATE NOTES:
        prompt: "Pre-filled text" # Optional prompt text
        send: false               # Auto-submit (default: false)
    ```
-   
+
    Example workflow: Planner → Implementer → Reviewer
    ```yaml
    handoffs:
@@ -107,17 +107,17 @@ TEMPLATE NOTES:
    ```
 
 4. Agent Patterns:
-   
+
    Read-Only Analyst:
    ```yaml
    tools: ['codebase', 'search', 'usages']  # No editFiles
    ```
-   
+
    Full Autonomy:
    ```yaml
    tools: ['codebase', 'editFiles', 'terminal', 'runCommands']
    ```
-   
+
    Security Auditor:
    ```yaml
    tools: ['codebase', 'search', 'usages', 'fetch']

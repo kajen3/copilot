@@ -6,15 +6,15 @@ This document provides a complete reference for all file-based customization opt
 
 There are five main types of configuration files for customizing GitHub Copilot behavior:
 
-1. **Repository Instructions**: `.github/copilot-instructions.md`  
+1. **Repository Instructions**: `.github/copilot-instructions.md`
    Define global instructions that apply to all Copilot interactions in the repository.
-2. **Path-Specific Instructions**: `.github/instructions/*.instructions.md`  
+2. **Path-Specific Instructions**: `.github/instructions/*.instructions.md`
    Define instructions that apply only to specific files or directories based on glob patterns.
-3. **Reusable Prompts**: `.github/prompts/*.prompt.md`  
+3. **Reusable Prompts**: `.github/prompts/*.prompt.md`
    Define reusable prompt templates that can be invoked on-demand in chat.
-4. **Custom Agents**: `.github/agents/*.agent.md`  
+4. **Custom Agents**: `.github/agents/*.agent.md`
    Define specialized AI personas with specific behaviors and tools.
-5. **Coding Agent Setup**: `.github/workflows/copilot-setup-steps.yml  
+5. **Coding Agent Setup**: `.github/workflows/copilot-setup-steps.yml
    Define the environment setup for the Copilot coding agent when assigned GitHub Issues.
 
 ![Image](./copilot_overview.png)
@@ -485,38 +485,38 @@ on: workflow_dispatch
 jobs:
   copilot-setup-steps:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      
+
       - name: Install uv
         uses: astral-sh/setup-uv@v4
         with:
           version: "latest"
-      
+
       - name: Install dependencies
         run: uv sync --all-extras --dev
-      
+
       - name: Set up test database
         run: |
           export DATABASE_URL="sqlite+aiosqlite:///./test.db"
           uv run alembic upgrade head
         env:
           DATABASE_URL: "sqlite+aiosqlite:///./test.db"
-      
+
       - name: Verify setup
         run: uv run pytest tests/ -x -q --tb=short
         env:
           DATABASE_URL: "sqlite+aiosqlite:///./test.db"
           SECRET_KEY: "test-secret-key-for-ci"
           ENVIRONMENT: "test"
-      
+
       - name: Environment info
         run: |
           echo "Python version: $(python --version)"
@@ -646,26 +646,26 @@ Enable the configuration files by adding these settings to your VS Code `setting
 {
   // Enable repository-wide and path-specific instructions
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-  
+
   // Specify instruction file locations
   "chat.instructionsFilesLocations": {
     ".github/instructions": true
   },
-  
+
   // Enable prompt files
   "chat.promptFiles": true,
-  
+
   // Specify prompt file locations
   "chat.promptFilesLocations": {
     ".github/prompts": true
   },
-  
+
   // Enable agent mode
   "chat.agent.enabled": true,
-  
+
   // Enable AGENTS.md support
   "chat.useAgentsMdFile": true,
-  
+
   // Enable nested AGENTS.md files (experimental)
   "chat.useNestedAgentsMdFiles": true
 }
