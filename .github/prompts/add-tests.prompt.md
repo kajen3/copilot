@@ -1,8 +1,8 @@
 ---
-name: "Add Tests"
+name: "add_tests"
 description: "Generate pytest tests for the current file or selection"
 agent: agent
-tools: ['codebase', 'editFiles', 'terminal']
+tools: ['search/codebase', 'edit/editFiles', 'runCommands']
 ---
 # Generate pytest Tests
 

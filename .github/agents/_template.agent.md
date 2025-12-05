@@ -1,13 +1,13 @@
 ---
 # OPTIONAL: Display name for the agent (defaults to filename)
-name: "My Agent Name"
+name: "My_Agent_Name"
 
 # OPTIONAL: Brief description shown as placeholder in chat input
 description: "What this agent specializes in"
 
 # OPTIONAL: List of tools available to this agent
 # Omit to enable all tools; specify to restrict capabilities
-tools: ['codebase', 'search', 'editFiles', 'terminal']
+tools: ['search/codebase', 'search', 'edit/editFiles', 'runCommands']
 
 # OPTIONAL: AI model to use
 # Examples: "GPT-4o", "Claude Sonnet 4", "o3-mini"

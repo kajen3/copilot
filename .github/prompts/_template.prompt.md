@@ -1,6 +1,6 @@
 ---
 # OPTIONAL: Display name shown after typing `/` in chat (defaults to filename)
-name: "My Prompt Name"
+name: "my_prompt_name"
 
 # OPTIONAL: Short description of what the prompt does
 description: "Brief description of the prompt's purpose"
