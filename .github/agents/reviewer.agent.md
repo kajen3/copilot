@@ -1,7 +1,7 @@
 ---
 name: Code_Reviewer
 description: Reviews Python code for quality, style, and potential issues
-tools: ['search/codebase', 'search', 'usages', 'problems']
+tools: ['search', 'usages', 'problems', 'changes']
 ---
 # Code Reviewer Agent
 
